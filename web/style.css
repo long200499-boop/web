@@ -1,0 +1,157 @@
+/* CSS Tùy chỉnh (Đã tích hợp CSS3) */
+:root {
+    --primary-color: #ff6f61; /* Màu chủ đạo */
+    --secondary-color: #0a82eb;
+    --light-bg: #f8f9fa;
+    --search-highlight: #fff3cd;
+    --search-accent: #ffe8e2;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #fff;
+}
+
+/* Thanh điều hướng */
+.navbar-custom {
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.nav-link:hover {
+    color: var(--primary-color) !important;
+}
+.btn-brand {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    transition: background-color 0.3s;
+    border-radius: 0.5rem;
+}
+.btn-brand:hover {
+    background-color: #e65c50;
+    color: white;
+}
+
+/* Banner/Hero Section */
+.hero-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), url('vanphong.jpg');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 5rem 0;
+    border-radius: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+/* Thẻ sản phẩm */
+.product-card {
+    border: none;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+    overflow: hidden;
+    background: linear-gradient(180deg, #fff, #fff);
+}
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+.product-card img {
+    border-top-left-radius: 0.75rem;
+    border-top-right-radius: 0.75rem;
+    height: 200px;
+    object-fit: cover;
+}
+.product-price {
+    color: var(--primary-color);
+    font-weight: bold;
+    font-size: 1.25rem;
+}
+
+/* Footer */
+.footer-custom {
+    background-color: #343a40;
+    color: #ffffff;
+    padding: 3rem 0;
+    border-top-left-radius: 0.5rem;
+    border-top-right-radius: 0.5rem;
+}
+.footer-custom a {
+    color: #ccc;
+    text-decoration: none;
+}
+.footer-custom a:hover {
+    color: var(--primary-color);
+}
+
+/* Form Modal Styling */
+.modal-content {
+    border-radius: 1rem;
+}
+.form-control {
+    border-radius: 0.5rem;
+}
+
+/* Giỏ hàng */
+#cart-items-container .list-group-item {
+    border-left: none;
+    border-right: none;
+}
+
+/* Search improved styles */
+.search-wrapper {
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    padding-left: 6px;
+    padding-right: 6px;
+    border-radius: 50px;
+    border: 1px solid rgba(0,0,0,0.06);
+}
+.search-wrapper .search-icon {
+    color: rgba(0,0,0,0.45);
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: 1.1rem;
+}
+.search-wrapper input.form-control {
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+#clearSearch {
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Highlighted text in search results */
+.search-highlight {
+    background: linear-gradient(90deg, rgba(255,239,204,0.9), rgba(255,230,210,0.9));
+    padding: 0 .12rem;
+    border-radius: 0.15rem;
+}
+
+/* Fade in animation for product card */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.product-card {
+    animation: fadeUp 350ms ease both;
+}
+
+/* Đảm bảo Responsive tốt hơn cho điện thoại */
+@media (max-width: 576px) {
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+    .navbar-custom .container-fluid {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}

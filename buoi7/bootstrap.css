@@ -1,0 +1,139 @@
+body{
+    background: #e9f4ff;
+}
+/* Tổng thể header */
+.header {
+    background: #f9c2c2;
+    padding: 10px 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* Căn logo + menu nằm ngang */
+.container {
+    width: 90%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Logo */
+.logo img {
+    width: 110px;      /* chỉnh nhỏ / lớn tùy ý */
+    height: auto;
+    border-radius: 15px; /* bo tròn góc */
+}
+
+/* Menu */
+.menu ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.menu ul li a {
+    text-decoration: none;
+    color: #333;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+/* Hover */
+.menu ul li a:hover {
+    color: #0099ff;
+}
+.carousel-item img {
+    height: 450px;      /* chỉnh chiều cao banner */
+    object-fit: cover;  /* tự căn đẹp trong khung */
+}
+
+.carousel-caption h3 {
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.carousel-caption p {
+    font-size: 20px;
+}
+.carousel-item img {
+    height: 150px;
+    object-fit: cover;
+    width: 10px;      /* chỉnh nhỏ / lớn tùy ý */
+    
+}
+.sidebar {
+    background: #f8f9fa;
+    border-right: 1px solid #ddd;
+    min-height: 100vh;
+}
+.sidebar a {
+    text-decoration: none;
+    color: #333;
+}
+
+.sidebar a:hover {
+    color: #007bff;
+}
+.content-right {
+    background: #fff;
+    min-height: 100vh;
+}
+
+.card img {
+    object-fit: cover;
+    height: 200px;
+}
+.content-box {
+    min-height: 500px;
+}
+
+.list-group-item a {
+    text-decoration: none;
+    color: #333;
+}
+
+.list-group-item a:hover {
+    color: #0d6efd;
+}
+/* Container giúp nút nằm ở giữa */
+.view-all-button-container {
+    text-align: center; /* Căn giữa nút */
+    margin: 20px 0; /* Khoảng cách trên dưới */
+}
+
+/* Định dạng cho Nút */
+.view-all-button {
+    background-color: transparent; /* Nền trong suốt hoặc màu trắng */
+    border: 1px solid #333; /* Viền màu đen mỏng */
+    color: #333; /* Màu chữ đen */
+    padding: 10px 25px; /* Khoảng đệm (padding) bên trong nút */
+    font-size: 16px; 
+    cursor: pointer; /* Thay đổi con trỏ chuột khi di vào */
+    text-transform: capitalize; /* Viết hoa chữ cái đầu tiên */
+    transition: background-color 0.3s, color 0.3s; /* Hiệu ứng chuyển đổi mượt mà */
+}
+
+/* Hiệu ứng khi di chuột (Hover Effect) */
+.view-all-button:hover {
+    background-color: #333; /* Nền chuyển sang đen */
+    color: #fff; /* Chữ chuyển sang trắng */
+}
+.carousel-viewport {
+    /* Quan trọng: Chỉ hiển thị nội dung vừa với vùng này */
+    overflow: hidden; 
+    width: 100%;
+}
+
+.carousel-track {
+    /* Đảm bảo tất cả các sản phẩm nằm trên một hàng ngang */
+    display: flex; 
+    /* Quan trọng: Dùng để dịch chuyển sản phẩm bằng JavaScript */
+    transition: transform 0.5s ease-in-out; 
+}
+
+.product-slide {
+    /* Chiều rộng của mỗi slide phải là 1/3 tổng số slide được hiển thị */
+    flex: 0 0 calc(100% / 3); /* Hiển thị chính xác 3 sản phẩm trên 100% chiều rộng */
+    padding: 0 10px; /* Khoảng cách giữa các sản phẩm */
+    box-sizing: border-box; /* Đảm bảo padding không làm tăng chiều rộng */
+}

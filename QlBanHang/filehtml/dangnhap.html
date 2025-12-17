@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Đăng nhập | 🦖STORE</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../filecss/dangnhap.css">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="auth-wrapper">
+  <div class="auth-box">
+
+    <div class="auth-logo">
+      🦖<span>STORE</span>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="login-form" class="auth-form active">
+      <h2>Chào mừng trở lại</h2>
+      <p>Đăng nhập để tiếp tục</p>
+
+      <form onsubmit="login(event)">
+        <div class="input-group">
+          <i class="fa fa-envelope"></i>
+          <input id="login-email" type="email" placeholder="Email" required>
+        </div>
+
+        <div class="input-group">
+          <i class="fa fa-lock"></i>
+          <input id="login-password" type="password" placeholder="Mật khẩu" required>
+        </div>
+
+        <button class="btn">Đăng nhập</button>
+
+        <div class="switch">
+          Chưa có tài khoản?
+          <span onclick="showRegister()">Đăng ký</span>
+        </div>
+      </form>
+    </div>
+
+    <!-- REGISTER -->
+    <div id="register-form" class="auth-form">
+      <h2>Tạo tài khoản</h2>
+      <p>Đăng ký để mua sắm</p>
+
+      <form onsubmit="register(event)">
+        <div class="input-group">
+          <i class="fa fa-user"></i>
+          <input id="reg-name" type="text" placeholder="Họ tên" required>
+        </div>
+
+        <div class="input-group">
+          <i class="fa fa-envelope"></i>
+          <input id="reg-email" type="email" placeholder="Email" required>
+        </div>
+
+        <div class="input-group">
+          <i class="fa fa-lock"></i>
+          <input id="reg-password" type="password" placeholder="Mật khẩu" required>
+        </div>
+
+        <button class="btn">Đăng ký</button>
+
+        <div class="switch">
+          Đã có tài khoản?
+          <span onclick="showLogin()">Đăng nhập</span>
+        </div>
+      </form>
+    </div>
+
+  </div>
+</div>
+
+<!-- JS -->
+<script src="../filejs/dangnhap.js"></script>
+</body>
+</html>

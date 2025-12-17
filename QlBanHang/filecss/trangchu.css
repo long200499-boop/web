@@ -1,0 +1,296 @@
+/* =========================================
+   1. CẤU HÌNH CƠ BẢN & HIỆU ỨNG CHUNG
+   ========================================= */
+body {
+    scroll-behavior: smooth;
+}
+
+/* Ẩn thanh cuộn nhưng vẫn cuộn được */
+.hide-scroll::-webkit-scrollbar {
+    display: none;
+}
+.hide-scroll {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Hiệu ứng kéo thả (Drag Scroll) */
+.drag-scroll-container {
+    cursor: grab;
+    user-select: none;
+}
+.drag-scroll-container.active {
+    cursor: grabbing;
+    cursor: -webkit-grabbing;
+}
+
+/* Hiệu ứng Hover cho thẻ sản phẩm */
+.product-card {
+    transition: all 0.3s ease;
+}
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+/* Animation xuất hiện từ dưới lên */
+.fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+    transform: translateY(20px);
+}
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   2. HEADER & LOGO
+   ========================================= */
+.site-header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.header-inner {
+    max-width: 1200px;
+    margin: auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1f2937;
+    letter-spacing: 0.05em;
+}
+
+/* =========================================
+   3. MENU CHÍNH (SẢN PHẨM)
+   ========================================= */
+.main-menu {
+    display: none;
+    align-items: center;
+}
+
+@media (min-width: 768px) {
+    .main-menu {
+        display: flex;
+    }
+    .main-menu > * + * {
+        margin-left: 32px;
+    }
+}
+
+/* Dropdown cho Sản Phẩm */
+.dropdown {
+    position: relative;
+    padding: 16px 0;
+}
+
+.dropdown-btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 500;
+    transition: .3s;
+}
+
+.dropdown-btn:hover {
+    color: #319795; /* Màu brand */
+}
+
+/* Menu con của Sản Phẩm (Dùng Opacity) */
+.dropdown-menu {
+    position: absolute;
+    left: 0;
+    width: 224px;
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid #f3f4f6;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, .1);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: .3s;
+    z-index: 50;
+}
+
+/* Hover vào Sản Phẩm thì hiện menu */
+.dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Link bên trong menu sản phẩm */
+#nav-categories a {
+    display: block;
+    padding: 8px 16px;
+    font-size: 14px;
+    color: #374151;
+    transition: .2s;
+}
+
+#nav-categories a:hover {
+    background: #319795;
+    color: #fff;
+}
+
+/* =========================================
+   4. HEADER ACTIONS (ICON CART, USER)
+   ========================================= */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Style chung cho các nút tròn (User, Cart) */
+.icon-btn {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #374151;
+    transition: .3s;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.icon-btn i {
+    font-size: 1.25rem;
+}
+
+.icon-btn:hover {
+    background: #f3f4f6;
+    color: #319795;
+}
+
+/* Badge số lượng giỏ hàng */
+.cart-badge {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    background: #ef4444;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 999px;
+    transform: scale(0);
+    transition: transform .2s;
+}
+
+.cart-badge.show {
+    transform: scale(1);
+}
+
+/* =========================================
+   5. USER MENU (ĐÃ SỬA LỖI & ĐỔI TÊN CLASS)
+   ========================================= */
+
+/* Khối bao quanh icon user */
+.user-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+/* Menu con của User (Dùng display: none/block) */
+.user-dropdown-content {
+    display: none; /* Mặc định ẩn */
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 180px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border-radius: 8px;
+    padding: 8px 0;
+    z-index: 100;
+    /* Nếu bạn thấy cái khung trắng đang nằm thấp quá so với
+     icon hình người, bạn sửa ở class */
+    margin-top: 2px;
+    border: 1px solid #f3f4f6;
+}
+
+/* Mũi tên nhỏ chỉ lên trên menu user */
+.user-dropdown-content::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    right: 14px;
+    width: 12px;
+    height: 12px;
+    background: white;
+    transform: rotate(45deg);
+    border-top: 1px solid #f3f4f6;
+    border-left: 1px solid #f3f4f6;
+}
+
+/* Hiệu ứng: Hover vào user-box thì hiện menu con */
+.user-box:hover .user-dropdown-content {
+    display: block;
+    animation: fadeInUser 0.2s ease-in-out;
+}
+
+@keyframes fadeInUser {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Style cho các link bên trong menu user */
+/* Style cho các link bên trong menu user */
+.user-dropdown-content a {
+    display: flex;
+    align-items: center;
+    gap: 1px; /* Giảm khoảng cách giữa icon và chữ */
+    
+    /* QUAN TRỌNG: Giảm số đầu tiên (chiều dọc) từ 10px xuống 6px hoặc 8px */
+    padding: 8px 12px; 
+    
+    text-decoration: none;
+    color: #374151;
+    font-size: 14px;
+    transition: background 0.2s, transform 0.2s; /* Thêm transform để mượt */
+}
+
+/* Khi hover vào dòng menu */
+.user-dropdown-content a:hover {
+    background-color: #f0fdf4;
+    color: #319795;
+    padding-left: 16px; /* Hiệu ứng đẩy nhẹ sang phải */
+}
+
+.user-dropdown-content a:hover {
+    background-color: #f0fdf4;
+    color: #319795;
+}
+
+/* Nút Đăng xuất (Màu đỏ) */
+.user-dropdown-content a.logout-btn {
+    border-top: 1px solid #e5e7eb;
+    margin-top: 4px;
+    color: #ef4444;
+}
+
+.user-dropdown-content a.logout-btn:hover {
+    background-color: #fef2f2;
+    color: #dc2626;
+}

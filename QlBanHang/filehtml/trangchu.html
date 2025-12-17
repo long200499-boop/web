@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sản phẩm cao cấp</title>
+    <link rel="stylesheet" href="../filecss/trangchu.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Montserrat', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            light: '#4fd1c5',
+                            DEFAULT: '#319795',
+                            dark: '#285e61',
+                        }
+                    },
+                    boxShadow: { 'card': '0 10px 30px -5px rgba(0, 0, 0, 0.1)' }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans text-gray-800 antialiased bg-gray-50">
+
+    <header class="site-header">
+        <div class="container header-inner">
+
+            <a href="#" class="logo">
+                🦖<span class="text-brand">STORE</span>
+            </a>
+
+            <nav class="main-menu">
+                <a href="#home">Trang Chủ</a>
+                <div class="dropdown">
+                    <button class="dropdown-btn">
+                        Sản Phẩm <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="dropdown-menu">
+                        <div id="nav-categories"></div>
+                    </div>
+                </div>
+                <a href="#vechungtoi">Về chúng tôi</a>
+            </nav>
+
+            <div class="header-actions">
+                
+                <div class="user-box">
+                    <a href="dangnhap.html" class="icon-btn" id="user-link" title="Tài khoản">
+                        <i class="far fa-user"></i>
+                    </a>
+
+                    <span id="user-greeting" class="ml-2 text-sm font-bold text-brand-dark hidden cursor-pointer"></span>
+
+                    <div class="user-dropdown-content">
+                        <a href="thongtin.html"><i class="far fa-id-card"></i> Thông tin</a>
+                        <a href="donhang.html"><i class="fas fa-box-open"></i> Đơn hàng</a>
+                        <a href="#" onclick="logout()" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
+                    </div>
+                </div>
+
+                <button class="icon-btn cart-btn" onclick="toggleCart()">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span id="cart-count" class="cart-badge">0</span>
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    
+   <!-- Cửa sổ chi tiết danh mục (Xem tất cả) -->
+    <div id="category-modal" class="fixed inset-0 bg-black/80 z-[90] hidden transition-opacity duration-300 opacity-0 overflow-y-auto">
+        <div class="min-h-screen px-4 text-center">
+<!-- Hỗ trợ lớp phủ nền -->
+             <div class="fixed inset-0 transition-opacity" aria-hidden="true" onclick="closeCategoryModal()"></div>
+
+<!-- Phần tử này nhằm mục đích đánh lừa trình duyệt căn giữa nội dung cửa sổ modal. -->
+             <span class="inline-block h-screen align-middle" aria-hidden="true">&#8203;</span>
+
+            <!--  bảng điều khiển Modal  -->
+            <div class="inline-block w-full max-w-6xl p-6 my-8 overflow-hidden text-left align-middle transition-all transform bg-white shadow-2xl rounded-2xl relative">
+                
+                <!-- Close Button -->
+                <button onclick="closeCategoryModal()" class="absolute top-4 right-4 w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center text-gray-500 hover:bg-red-500 hover:text-white transition z-10 duration-200">
+                    <i class="fas fa-times text-lg"></i>
+                </button>
+
+                <!-- Header -->
+                <div class="text-center mb-10 mt-4">
+                    <span class="text-brand font-bold tracking-widest uppercase text-sm">Khám Phá Toàn Bộ</span>
+                    <h2 id="modal-category-title" class="text-3xl md:text-4xl font-bold text-gray-900 mt-2">Danh Mục</h2>
+                    <div class="w-20 h-1 bg-brand mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <!-- lưới Content -->
+                <div id="modal-category-content" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 max-h-[70vh] overflow-y-auto pr-2 custom-scrollbar">
+                <!-- Sản phẩm được tiêm vào đây -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- Thanh bên giỏ hàng -->
+        <div id="cart-sidebar" class="fixed inset-y-0 right-0 w-full md:w-96 bg-white shadow-2xl z-[60] transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-6 border-b flex justify-between items-center bg-gray-50">
+            <h2 class="text-xl font-bold">Giỏ Hàng</h2>
+            <button onclick="toggleCart()" class="text-gray-500 hover:text-red-500 transition">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+        </div>
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+<!-- Các mặt hàng trong giỏ hàng được thêm vào đây -->
+        </div>
+        <div class="p-6 border-t bg-gray-50">
+            <div class="flex justify-between mb-4 text-lg font-bold">
+                <span>Tổng cộng:</span>
+                <span id="cart-total" class="text-brand">0₫</span>
+            </div>
+            <button onclick="checkout()" class="w-full bg-brand hover:bg-brand-dark text-white py-3 rounded-lg font-semibold shadow-lg transition transform active:scale-95">
+                Thanh Toán Ngay
+            </button>
+        </div>
+    </div>
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/50 z-[55] hidden transition-opacity duration-300 opacity-0"></div>
+
+<!-- Thông báo bật lên -->
+     <div id="toast" class="fixed bottom-5 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-6 py-3 rounded-full shadow-lg z-[70] transition-all duration-300 translate-y-20 opacity-0 flex items-center gap-3">
+        <i id="toast-icon" class="fas fa-check-circle text-green-400"></i>
+        <span id="toast-message">Đã thêm vào giỏ hàng!</span>
+    </div>
+
+<!-- Phần giới thiệu -->
+        <section id="home" class="relative h-[80vh] flex items-center justify-center bg-gray-900 text-white overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80')] bg-cover bg-center opacity-50"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/40 to-transparent"></div>
+        
+        <div class="container mx-auto px-6 relative z-10 text-center fade-in-up">
+            <span class="text-brand font-bold tracking-widest uppercase mb-4 block">New Collection 2025</span>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">Thời Trang & Công Nghệ<br>Đẳng Cấp</h1>
+            <p class="text-xl md:text-2xl text-gray-300 mb-10 max-w-2xl mx-auto">Khám phá thế giới của sự tinh tế và tiện nghi.</p>
+            <a href="#" class="inline-block bg-white text-gray-900 px-8 py-4 rounded-full font-bold hover:bg-brand hover:text-white transition duration-300 shadow-lg transform hover:-translate-y-1">
+                Mua Sắm Ngay
+            </a>
+        </div>
+    </section>
+
+    <!-- Main Content: Categoriesdanh mục sản phẩm -->
+    <main id="main-content" class="py-12 md:py-20 space-y-20">
+        <!-- Javascript will inject categories sections here -->
+      
+
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12 border-t border-gray-800" id="about">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <h3 class="text-white text-xl font-bold mb-4">🦖 STORE</h3>
+                    <p class="text-sm">Trải nghiệm mua sắm đẳng cấp với các sản phẩm được tuyển chọn kỹ lưỡng.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Danh Mục</h4>
+                    <ul class="space-y-2 text-sm" id="footer-categories">
+                        <!-- JS injected -->
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Theo Dõi</h4>
+                    <div class="flex space-x-4">
+                        <a href="https://www.facebook.com/khlong04" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/_n9thg9_/" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center pt-8 border-t border-gray-800 text-sm">
+                &copy; 2025 🦖Store.
+            </div>
+        </div>
+    </footer>
+    <script src="../filejs/sanpham.js"></script>
+    <script src="../filejs/trangchu.js"></script>
+    
+    
+</body>
+</html>

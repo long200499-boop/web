@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dự Án Lớn Thiết Kế Web - Thương Mại Điện Tử</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light navbar-custom sticky-top">
+            <div class="container-fluid container-lg">
+                <a class="navbar-brand text-danger fw-bold" href="#">
+                    <i class="fas fa-store me-2"></i>🦖-STORE
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link active" aria-current="page" href="#trang-chu">Trang Chủ</a></li>
+                        <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="#danh-muc" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+        Sản Phẩm
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+        <li><a class="dropdown-item category-link" data-category="all" href="#danh-muc">Tất cả</a></li>
+        <li><a class="dropdown-item category-link" data-category="Đồ điện tử" href="#danh-muc">Đồ điện tử</a></li>
+        <li><a class="dropdown-item category-link" data-category="Quần áo" href="#danh-muc">Quần áo</a></li>
+        <li><a class="dropdown-item category-link" data-category="Mỹ phẩm" href="#danh-muc">Mỹ phẩm</a></li>
+    </ul>
+</li>
+
+                        <li class="nav-item"><a class="nav-link" href="#dich-vu">Dịch Vụ</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#gioi-thieu">Giới Thiệu</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#lien-he">Liên Hệ</a></li>
+                    </ul>
+                    <div class="d-flex align-items-center">
+                        <button class="btn btn-outline-secondary me-2" data-bs-toggle="modal" data-bs-target="#cartModal">
+                            <i class="fas fa-shopping-cart"></i> Giỏ Hàng (<span id="cart-count">0</span>)
+                        </button>
+                        <button class="btn btn-brand" id="userAuthButton" data-bs-toggle="modal" data-bs-target="#authModal">
+                            <i class="fas fa-user-circle me-1" id="userNameIcon"></i> <span id="userNameDisplay">Đăng nhập</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN -->
+    <main class="container-lg my-4">
+        <!-- HERO -->
+        <section id="trang-chu" class="hero-section text-center rounded-3">
+            <h1 class="display-4 fw-bold">Chào Mừng Đến Với Cửa Hàng Điện Tử</h1>
+            <p class="lead">Khám phá những sản phẩm công nghệ mới nhất với ưu đãi tuyệt vời!</p>
+            <a href="#danh-muc" class="btn btn-brand btn-lg mt-3">Mua Ngay</a>
+        </section>
+
+        <!-- SEARCH (CẢI TIẾN: Icon + Clear + Animation) -->
+        <div class="row mb-5 justify-content-center">
+            <div class="col-lg-6 col-md-8">
+                <div class="search-wrapper shadow-sm rounded-pill overflow-hidden d-flex align-items-center">
+                    <span class="search-icon px-3"><i class="fas fa-search"></i></span>
+                    <input type="text" id="searchInput" class="form-control border-0 py-3" placeholder="Nhập tên sản phẩm hoặc từ khóa...">
+                    <button class="btn btn-sm btn-light me-2 d-none" id="clearSearch" title="Xóa từ khóa"><i class="fas fa-times"></i></button>
+                    <button class="btn btn-brand px-4" type="button" id="searchButton">
+                        <i class="fas fa-magnifying-glass me-1"></i> Tìm
+                    </button>
+                </div>
+                <div id="searchHint" class="form-text text-muted mt-2">Gõ để tìm theo tên hoặc mô tả. Hỗ trợ không dấu.</div>
+            </div>
+        </div>
+        
+
+        <!-- PRODUCT LIST (JS sẽ render vào đây) -->
+        <section id="danh-muc" class="py-5">
+            <h2 class="text-center mb-4 fw-bold">Sản Phẩm Nổi Bật</h2>
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4" id="product-list">
+                <!-- empty: content rendered by script.js -->
+            </div>
+        </section>
+
+        <!-- OTHER SECTIONS (unchanged) -->
+        <section id="dich-vu" class="py-5 bg-light-bg rounded-3 my-4">
+            <h2 class="text-center mb-5 fw-bold">Các Dịch Vụ Của Chúng Tôi</h2>
+            <div class="row text-center">
+                <div class="col-md-4 mb-4">
+                    <div class="p-4 bg-white rounded-3 shadow-sm h-100">
+                        <i class="fas fa-shipping-fast fa-3x text-success mb-3"></i>
+                        <h4 class="fw-bold">Giao Hàng Nhanh</h4>
+                        <p>Cam kết giao hàng tận nơi trong vòng 24h đối với khu vực nội thành.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="p-4 bg-white rounded-3 shadow-sm h-100">
+                        <i class="fas fa-headset fa-3x text-info mb-3"></i>
+                        <h4 class="fw-bold">Hỗ Trợ 24/7</h4>
+                        <p>Đội ngũ hỗ trợ chuyên nghiệp sẵn sàng giải đáp mọi thắc mắc của bạn.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="p-4 bg-white rounded-3 shadow-sm h-100">
+                        <i class="fas fa-undo-alt fa-3x text-warning mb-3"></i>
+                        <h4 class="fw-bold">Đổi Trả Dễ Dàng</h4>
+                        <p>Chính sách đổi trả linh hoạt trong vòng 7 ngày nếu có lỗi từ nhà sản xuất.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gioi-thieu" class="py-5 my-4">
+            <h2 class="text-center mb-5 fw-bold">Về Chúng Tôi</h2>
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <img src="vanphong.jpg" class="img-fluid rounded-3 shadow-lg" alt="Văn phòng" title="ảnh văn phòng">
+                </div>
+                <div class="col-lg-6">
+                    <p class="lead">🦖-STORE được thành lập với sứ mệnh mang đến những sản phẩm công nghệ chất lượng cao, chính hãng với giá tốt nhất thị trường.</p>
+                    <p>Chúng tôi tin rằng công nghệ là cầu nối tri thức và giúp cuộc sống tiện nghi hơn. Với đội ngũ nhân viên nhiệt tình, chuyên nghiệp, ECOM-STORE cam kết mang lại trải nghiệm mua sắm tuyệt vời nhất cho mọi khách hàng.</p>
+                    <a href="#" class="btn btn-outline-danger mt-3">Xem chi tiết hành trình</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer-custom mt-auto">
+        <div class="container-lg">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5 class="fw-bold text-white">🦖-STORE</h5>
+                    <p class="text-secondary">Mua sắm công nghệ, tiện ích cuộc sống.</p>
+                    <div class="d-flex">
+                        <a href="https://www.facebook.com/khlong04" class="text-secondary me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/_n9thg9_/" class="text-secondary"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2 mb-3">
+                    <h5 class="fw-bold">Thông Tin</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#gioi-thieu">Về Chúng Tôi</a></li>
+                        <li><a href="#dich-vu">Dịch Vụ</a></li>
+                        <li><a href="#">Tuyển Dụng</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <h5 class="fw-bold">Hỗ Trợ</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Chính sách đổi trả</a></li>
+                        <li><a href="#">Hướng dẫn mua hàng</a></li>
+                        <li><a href="#">Bảo mật thông tin</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <h5 class="fw-bold">Liên Hệ</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-map-marker-alt me-2"></i>hai Bà Trưng, Hà Nội</li>
+                        <li><i class="fas fa-phone me-2"></i>0977633085</li>
+                        <li><i class="fas fa-envelope me-2"></i>long200499@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center pt-3 border-top border-secondary">
+                <p class="mb-0 text-secondary">&copy; 2025 🦖-STORE. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODALS (unchanged) -->
+    <div class="modal fade" id="authModal" tabindex="-1" aria-labelledby="authModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="authModalLabel">Đăng Nhập / Đăng Ký</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="nav nav-tabs mb-3" id="myTab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="login-tab" data-bs-toggle="tab" data-bs-target="#login" type="button" role="tab" aria-controls="login" aria-selected="true">Đăng Nhập</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="register-tab" data-bs-toggle="tab" data-bs-target="#register" type="button" role="tab" aria-controls="register" aria-selected="false">Đăng Ký</button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content" id="myTabContent">
+                        <div class="tab-pane fade show active" id="login" role="tabpanel" aria-labelledby="login-tab">
+                            <form id="loginForm">
+                                <div class="mb-3">
+                                    <label for="loginUsername" class="form-label">Tên người dùng (Mô phỏng)</label>
+                                    <input type="text" class="form-control" id="loginUsername" placeholder="vd: user123">
+                                    <div class="invalid-feedback">Tên người dùng không được để trống.</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="loginPassword" class="form-label">Mật khẩu</label>
+                                    <input type="password" class="form-control" id="loginPassword" placeholder="Mật khẩu (tối thiểu 6 ký tự)">
+                                    <div class="invalid-feedback">Mật khẩu phải có ít nhất 6 ký tự.</div>
+                                </div>
+                                <button type="submit" class="btn btn-brand w-100 mt-2">Đăng Nhập</button>
+                                <div class="mt-3 text-center text-success" id="loginMessage"></div>
+                            </form>
+                        </div>
+
+                        <div class="tab-pane fade" id="register" role="tabpanel" aria-labelledby="register-tab">
+                            <form id="registerForm">
+                                <div class="mb-3">
+                                    <label for="regUsername" class="form-label">Tên người dùng</label>
+                                    <input type="text" class="form-control" id="regUsername" placeholder="Tên của bạn">
+                                    <div class="invalid-feedback">Tên người dùng không được để trống.</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="regEmail" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="regEmail" placeholder="vd: email@example.com">
+                                    <div class="invalid-feedback">Vui lòng nhập email hợp lệ.</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="regPassword" class="form-label">Mật khẩu</label>
+                                    <input type="password" class="form-control" id="regPassword" placeholder="Mật khẩu (tối thiểu 6 ký tự)">
+                                    <div class="invalid-feedback">Mật khẩu phải có ít nhất 6 ký tự.</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="regPasswordConfirm" class="form-label">Nhập lại Mật khẩu</label>
+                                    <input type="password" class="form-control" id="regPasswordConfirm" placeholder="Xác nhận mật khẩu">
+                                    <div class="invalid-feedback">Mật khẩu xác nhận không khớp.</div>
+                                </div>
+                                <button type="submit" class="btn btn-brand w-100 mt-2">Đăng Ký</button>
+                                <div class="mt-3 text-center text-success" id="registerMessage"></div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CART MODAL -->
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="cartModalLabel"><i class="fas fa-shopping-cart me-2"></i>Giỏ Hàng Của Bạn</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="cart-items-container" class="list-group list-group-flush">
+                        <div class="text-center text-muted p-4" id="empty-cart-message">Giỏ hàng trống. Hãy thêm sản phẩm!</div>
+                    </div>
+                    <div class="mt-4 border-top pt-3">
+                        <h4 class="d-flex justify-content-between">
+                            <span>Tổng Cộng:</span>
+                            <span class="text-danger fw-bold" id="cart-total">0 VNĐ</span>
+                        </h4>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-between">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Tiếp tục mua sắm</button>
+                    <button type="button" class="btn btn-brand" id="checkout-btn" disabled>Thanh Toán</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DETAIL MODAL -->
+    <div class="modal fade" id="detailModal" tabindex="-1" aria-labelledby="detailModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="detailModalLabel">Chi Tiết Sản Phẩm Đang Tải...</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-5">
+                            <img src="" id="detailProductImage" class="img-fluid rounded-3 shadow-sm" alt="Sản phẩm">
+                        </div>
+                        <div class="col-md-7">
+                            <h2 class="fw-bold" id="detailProductName"></h2>
+                            <p class="text-danger fw-bold fs-3" id="detailProductPrice"></p>
+                            <p class="text-success">Tình trạng: Còn hàng</p>
+                            <hr>
+                            <h6>Mô tả chi tiết:</h6>
+                            <p id="detailProductDesc">Đang tải mô tả...</p>
+                            <div class="d-flex align-items-center mt-4">
+                                <input type="number" class="form-control me-3" style="width: 80px;" value="1" min="1" id="detail-quantity">
+                                <button class="btn btn-brand btn-lg" id="detailAddToCartBtn" onclick="addToCart({id: 0, name: '', price: 0})">
+                                    <i class="fas fa-cart-plus me-2"></i>Thêm vào Giỏ Hàng
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

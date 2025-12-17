@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sản Phẩm Cao Cấp - LuxeStore</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            light: '#4fd1c5',
+                            DEFAULT: '#319795',
+                            dark: '#285e61',
+                        }
+                    },
+                    boxShadow: {
+                        'card': '0 10px 30px -5px rgba(0, 0, 0, 0.1)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            scroll-behavior: smooth;
+        }
+        /* Hide Scrollbar but allow functionality */
+        .hide-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scroll {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* Drag Scrolling Styles */
+        .drag-scroll-container {
+            cursor: grab;
+            user-select: none; /* Prevent text selection while dragging */
+        }
+        .drag-scroll-container.active {
+            cursor: grabbing;
+            cursor: -webkit-grabbing;
+        }
+
+        /* Dropdown Menu Animation */
+        .group:hover .group-hover\:visible {
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Card Hover Effect */
+        .product-card {
+            transition: all 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        /* Animation Classes */
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased bg-gray-50">
+
+    <!-- Header / Navbar -->
+    <header class="fixed w-full top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-gray-800 tracking-wider">
+                LUXE<span class="text-brand">STORE</span>
+            </a>
+            
+            <nav class="hidden md:flex space-x-8 items-center">
+                <a href="#home" class="hover:text-brand transition font-medium">Trang Chủ</a>
+                
+                <!-- Dropdown Menu for Products -->
+                <div class="relative group py-4">
+                    <button class="flex items-center hover:text-brand transition font-medium focus:outline-none">
+                        Sản Phẩm <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                    </button>
+                    <!-- Dropdown Content -->
+                    <div class="absolute left-0 mt-0 w-56 bg-white rounded-lg shadow-xl border border-gray-100 opacity-0 invisible group-hover:visible transition-all duration-300 transform translate-y-2 z-50">
+                        <div class="py-2" id="nav-categories">
+                            <!-- Categories injected via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <a href="#about" class="hover:text-brand transition font-medium">Về Chúng Tôi</a>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                <!-- Login/Account Button -->
+                <button id="user-btn" onclick="toggleAuthModal()" class="p-2 hover:bg-gray-100 rounded-full transition text-gray-700 hover:text-brand flex items-center justify-center" title="Tài khoản">
+                    <i class="far fa-user text-xl"></i>
+                </button>
+
+                <!-- Cart Button -->
+                <button onclick="toggleCart()" class="relative p-2 hover:bg-gray-100 rounded-full transition group">
+                    <i class="fas fa-shopping-bag text-xl text-gray-700 group-hover:text-brand"></i>
+                    <span id="cart-count" class="absolute top-0 right-0 bg-red-500 text-white text-xs font-bold px-1.5 py-0.5 rounded-full transform scale-0 transition-transform duration-200">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Auth Modal (Login/Register) -->
+    <div id="auth-overlay" class="fixed inset-0 bg-black/60 z-[80] hidden flex items-center justify-center backdrop-blur-sm transition-opacity opacity-0" onclick="toggleAuthModal()">
+        <div id="auth-modal" class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden transform scale-95 transition-all duration-300" onclick="event.stopPropagation()">
+            <!-- Tabs -->
+            <div class="flex border-b">
+                <button onclick="switchAuthTab('login')" id="tab-login" class="flex-1 py-4 font-bold text-brand border-b-2 border-brand hover:bg-gray-50 transition">Đăng Nhập</button>
+                <button onclick="switchAuthTab('register')" id="tab-register" class="flex-1 py-4 font-bold text-gray-400 hover:text-gray-600 hover:bg-gray-50 transition">Đăng Ký</button>
+            </div>
+
+            <!-- Login Form -->
+            <div id="form-login" class="p-8 space-y-6">
+                <div class="text-center">
+                    <h3 class="text-2xl font-bold text-gray-800">Chào Mừng Trở Lại!</h3>
+                    <p class="text-gray-500 text-sm mt-2">Vui lòng đăng nhập để tiếp tục</p>
+                </div>
+                <form onsubmit="handleAuth(event, 'login')" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                        <div class="relative">
+                            <i class="fas fa-envelope absolute left-3 top-3 text-gray-400"></i>
+                            <input id="login-email" type="email" placeholder="email@example.com" class="w-full pl-10 pr-4 py-2 border rounded-lg focus:ring-2 focus:ring-brand focus:border-brand outline-none transition" required>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Mật khẩu</label>
+                        <div class="relative">
+                            <i class="fas fa-lock absolute left-3 top-3 text-gray-400"></i>
+                            <input id="login-password" type="password" placeholder="••••••••" class="w-full pl-10 pr-4 py-2 border rounded-lg focus:ring-2 focus:ring-brand focus:border-brand outline-none transition" required>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center text-sm">
+                        <label class="flex items-center text-gray-600 cursor-pointer">
+                            <input type="checkbox" class="mr-2 text-brand focus:ring-brand rounded"> Nhớ tài khoản
+                        </label>
+                        <a href="#" class="text-brand hover:underline">Quên mật khẩu?</a>
+                    </div>
+                    <button type="submit" class="w-full bg-brand hover:bg-brand-dark text-white py-3 rounded-lg font-bold shadow-lg hover:shadow-xl transition transform active:scale-95">
+                        Đăng Nhập
+                    </button>
+                </form>
+            </div>
+
+            <!-- Register Form (Hidden) -->
+            <div id="form-register" class="p-8 space-y-6 hidden">
+                <div class="text-center">
+                    <h3 class="text-2xl font-bold text-gray-800">Tạo Tài Khoản</h3>
+                    <p class="text-gray-500 text-sm mt-2">Đăng ký để trải nghiệm mua sắm</p>
+                </div>
+                <form onsubmit="handleAuth(event, 'register')" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Họ tên</label>
+                        <div class="relative">
+                            <i class="fas fa-user absolute left-3 top-3 text-gray-400"></i>
+                            <input id="reg-name" type="text" placeholder="Nguyễn Văn A" class="w-full pl-10 pr-4 py-2 border rounded-lg focus:ring-2 focus:ring-brand focus:border-brand outline-none transition" required>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                        <div class="relative">
+                            <i class="fas fa-envelope absolute left-3 top-3 text-gray-400"></i>
+                            <input id="reg-email" type="email" placeholder="email@example.com" class="w-full pl-10 pr-4 py-2 border rounded-lg focus:ring-2 focus:ring-brand focus:border-brand outline-none transition" required>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Mật khẩu</label>
+                        <div class="relative">
+                            <i class="fas fa-lock absolute left-3 top-3 text-gray-400"></i>
+                            <input id="reg-password" type="password" placeholder="••••••••" class="w-full pl-10 pr-4 py-2 border rounded-lg focus:ring-2 focus:ring-brand focus:border-brand outline-none transition" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-brand hover:bg-brand-dark text-white py-3 rounded-lg font-bold shadow-lg hover:shadow-xl transition transform active:scale-95">
+                        Đăng Ký Ngay
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Detail Modal (View All) -->
+    <div id="category-modal" class="fixed inset-0 bg-black/80 z-[90] hidden transition-opacity duration-300 opacity-0 overflow-y-auto">
+        <div class="min-h-screen px-4 text-center">
+            <!-- Overlay background helper -->
+            <div class="fixed inset-0 transition-opacity" aria-hidden="true" onclick="closeCategoryModal()"></div>
+
+            <!-- This element is to trick the browser into centering the modal contents. -->
+            <span class="inline-block h-screen align-middle" aria-hidden="true">&#8203;</span>
+
+            <!-- Modal Panel -->
+            <div class="inline-block w-full max-w-6xl p-6 my-8 overflow-hidden text-left align-middle transition-all transform bg-white shadow-2xl rounded-2xl relative">
+                
+                <!-- Close Button -->
+                <button onclick="closeCategoryModal()" class="absolute top-4 right-4 w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center text-gray-500 hover:bg-red-500 hover:text-white transition z-10 duration-200">
+                    <i class="fas fa-times text-lg"></i>
+                </button>
+
+                <!-- Header -->
+                <div class="text-center mb-10 mt-4">
+                    <span class="text-brand font-bold tracking-widest uppercase text-sm">Khám Phá Toàn Bộ</span>
+                    <h2 id="modal-category-title" class="text-3xl md:text-4xl font-bold text-gray-900 mt-2">Danh Mục</h2>
+                    <div class="w-20 h-1 bg-brand mx-auto mt-4 rounded-full"></div>
+                </div>
+
+                <!-- Grid Content -->
+                <div id="modal-category-content" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 max-h-[70vh] overflow-y-auto pr-2 custom-scrollbar">
+                    <!-- Products injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed inset-y-0 right-0 w-full md:w-96 bg-white shadow-2xl z-[60] transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-6 border-b flex justify-between items-center bg-gray-50">
+            <h2 class="text-xl font-bold">Giỏ Hàng</h2>
+            <button onclick="toggleCart()" class="text-gray-500 hover:text-red-500 transition">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+        </div>
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Cart items injected here -->
+        </div>
+        <div class="p-6 border-t bg-gray-50">
+            <div class="flex justify-between mb-4 text-lg font-bold">
+                <span>Tổng cộng:</span>
+                <span id="cart-total" class="text-brand">0₫</span>
+            </div>
+            <button onclick="checkout()" class="w-full bg-brand hover:bg-brand-dark text-white py-3 rounded-lg font-semibold shadow-lg transition transform active:scale-95">
+                Thanh Toán Ngay
+            </button>
+        </div>
+    </div>
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/50 z-[55] hidden transition-opacity duration-300 opacity-0"></div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-5 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-6 py-3 rounded-full shadow-lg z-[70] transition-all duration-300 translate-y-20 opacity-0 flex items-center gap-3">
+        <i id="toast-icon" class="fas fa-check-circle text-green-400"></i>
+        <span id="toast-message">Đã thêm vào giỏ hàng!</span>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-[80vh] flex items-center justify-center bg-gray-900 text-white overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80')] bg-cover bg-center opacity-50"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/40 to-transparent"></div>
+        
+        <div class="container mx-auto px-6 relative z-10 text-center fade-in-up">
+            <span class="text-brand font-bold tracking-widest uppercase mb-4 block">New Collection 2024</span>
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">Thời Trang & Công Nghệ<br>Đẳng Cấp</h1>
+            <p class="text-xl md:text-2xl text-gray-300 mb-10 max-w-2xl mx-auto">Khám phá thế giới của sự tinh tế và tiện nghi.</p>
+            <a href="#category-Âm Thanh" class="inline-block bg-white text-gray-900 px-8 py-4 rounded-full font-bold hover:bg-brand hover:text-white transition duration-300 shadow-lg transform hover:-translate-y-1">
+                Mua Sắm Ngay
+            </a>
+        </div>
+    </section>
+
+    <!-- Main Content: Product Categories -->
+    <main id="main-content" class="py-12 md:py-20 space-y-20">
+        <!-- Javascript will inject categories sections here -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12 border-t border-gray-800" id="about">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <h3 class="text-white text-xl font-bold mb-4">LUXE STORE</h3>
+                    <p class="text-sm">Trải nghiệm mua sắm đẳng cấp với các sản phẩm được tuyển chọn kỹ lưỡng.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Danh Mục</h4>
+                    <ul class="space-y-2 text-sm" id="footer-categories">
+                        <!-- JS injected -->
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Theo Dõi</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-brand hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center pt-8 border-t border-gray-800 text-sm">
+                &copy; 2024 LuxeStore.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script -->
+    <script>
+        // --- 0. AUTH DATA ---
+        // Lưu trữ danh sách người dùng đăng ký (trong phiên làm việc này)
+        const registeredUsers = [];
+        let currentUser = null;
+
+        // --- 1. DATA SOURCE ---
+        const products = [
+            // --- Âm Thanh ---
+            { id: 1, name: "Tai Nghe Pro Max", category: "Âm Thanh", price: 5990000, image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800", desc: "Chống ồn chủ động đỉnh cao." },
+            { id: 2, name: "Loa Bluetooth Mini", category: "Âm Thanh", price: 1200000, image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=800", desc: "Nhỏ gọn, âm bass mạnh mẽ." },
+            { id: 3, name: "Tai Nghe Earbuds", category: "Âm Thanh", price: 3500000, image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=800", desc: "Thiết kế không dây tiện lợi." },
+            { id: 4, name: "Loa Home Cinema", category: "Âm Thanh", price: 8900000, image: "https://images.unsplash.com/photo-1545454675-3527b9b928d1?w=800", desc: "Rạp hát tại gia của bạn." },
+            { id: 14, name: "Mic Thu Âm Studio", category: "Âm Thanh", price: 4500000, image: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=800", desc: "Chất lượng phòng thu chuyên nghiệp." },
+            { id: 15, name: "Dàn Âm Thanh 5.1", category: "Âm Thanh", price: 15900000, image: "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800", desc: "Trải nghiệm điện ảnh đỉnh cao." },
+
+            // --- Đồng Hồ ---
+            { id: 5, name: "Smart Watch Ultra", category: "Đồng Hồ", price: 18490000, image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800", desc: "Vỏ titan, pin 3 ngày." },
+            { id: 6, name: "Đồng Hồ Classic", category: "Đồng Hồ", price: 4500000, image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=800", desc: "Phong cách lịch lãm." },
+            { id: 7, name: "Sport Band 5", category: "Đồng Hồ", price: 990000, image: "https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?w=800", desc: "Theo dõi vận động chuyên sâu." },
+            { id: 16, name: "Đồng Hồ Cơ Automatic", category: "Đồng Hồ", price: 25000000, image: "https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?w=800", desc: "Bộ máy Thụy Sĩ chính xác." },
+
+            // --- Nhiếp Ảnh ---
+            { id: 8, name: "Camera Film Retro", category: "Nhiếp Ảnh", price: 12500000, image: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=800", desc: "Chất ảnh hoài cổ độc đáo." },
+            { id: 9, name: "Lens Portrait 85mm", category: "Nhiếp Ảnh", price: 9200000, image: "https://images.unsplash.com/photo-1617005082133-548c4dd27f35?w=800", desc: "Xóa phông mượt mà." },
+            { id: 10, name: "Tripod Carbon", category: "Nhiếp Ảnh", price: 2100000, image: "https://images.unsplash.com/photo-1455582916367-25f75bfc6710?w=800", desc: "Siêu nhẹ, siêu bền." },
+            { id: 17, name: "Đèn Flash Studio", category: "Nhiếp Ảnh", price: 5500000, image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800", desc: "Ánh sáng hoàn hảo cho mọi shot hình." },
+
+            // --- Thời Trang ---
+            { id: 11, name: "Sneaker Limited", category: "Thời Trang", price: 4100000, image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800", desc: "Phiên bản giới hạn." },
+            { id: 12, name: "Kính Mát Sun", category: "Thời Trang", price: 3200000, image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=800", desc: "Chống tia UV 100%." },
+            { id: 13, name: "Balo Da Cao Cấp", category: "Thời Trang", price: 2800000, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800", desc: "Da thật, chống nước." },
+            { id: 18, name: "Áo Khoác Bomber", category: "Thời Trang", price: 1800000, image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800", desc: "Phong cách đường phố bụi bặm." }
+        ];
+
+        // Group products by category
+        const categories = {};
+        products.forEach(p => {
+            if (!categories[p.category]) categories[p.category] = [];
+            categories[p.category].push(p);
+        });
+
+        // --- 2. RENDER UI ---
+        const mainContent = document.getElementById('main-content');
+        const navCategories = document.getElementById('nav-categories');
+        const footerCategories = document.getElementById('footer-categories');
+        const formatCurrency = (amount) => new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
+
+        // Render Navbar & Categories
+        Object.keys(categories).forEach(categoryName => {
+            const categoryProducts = categories[categoryName];
+            
+            // 2.1 Navbar Item
+            const navItem = `
+                <a href="#category-${categoryName.replace(/\s+/g, '-')}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-brand hover:text-white transition">
+                    ${categoryName}
+                </a>`;
+            navCategories.innerHTML += navItem;
+            
+            // Footer Item
+            footerCategories.innerHTML += `<li><a href="#category-${categoryName.replace(/\s+/g, '-')}" class="hover:text-brand">${categoryName}</a></li>`;
+
+            // 2.2 Cards HTML for Carousel
+            const cardsHtml = categoryProducts.map(p => `
+                <div class="product-card min-w-[280px] md:min-w-[320px] bg-white rounded-xl shadow-card overflow-hidden border border-gray-100 flex-shrink-0 cursor-pointer group/card select-none">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover transition-transform duration-500 group-hover/card:scale-110 pointer-events-none">
+                        <button onclick="addToCart(${p.id})" class="absolute bottom-4 right-4 bg-white text-gray-900 w-10 h-10 rounded-full shadow-lg flex items-center justify-center hover:bg-brand hover:text-white transition transform translate-y-14 group-hover/card:translate-y-0 duration-300">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-lg font-bold text-gray-800 line-clamp-1">${p.name}</h3>
+                        </div>
+                        <p class="text-xs text-gray-500 mb-3 line-clamp-2 min-h-[2.5em]">${p.desc}</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-brand font-bold text-lg">${formatCurrency(p.price)}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // 2.3 Section HTML with "View All" Button logic
+            const sectionHtml = `
+                <section id="category-${categoryName.replace(/\s+/g, '-')}" class="container mx-auto px-6 scroll-mt-24">
+                    <div class="flex justify-between items-end mb-8">
+                        <div>
+                            <span class="text-brand text-sm font-bold uppercase tracking-widest">Bộ Sưu Tập</span>
+                            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mt-2">${categoryName}</h2>
+                        </div>
+                        <div class="flex space-x-2 hidden md:flex">
+                            <button onclick="scrollCategory('${categoryName}', -1)" class="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center hover:border-brand hover:text-brand transition"><i class="fas fa-arrow-left"></i></button>
+                            <button onclick="scrollCategory('${categoryName}', 1)" class="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center hover:border-brand hover:text-brand transition"><i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                    
+                    <!-- Scroll Container: Drag Enabled -->
+                    <div id="scroll-${categoryName.replace(/\s+/g, '-')}" class="drag-scroll-container flex gap-6 overflow-x-auto pb-8 hide-scroll scroll-pl-6">
+                        ${cardsHtml}
+                        
+                        <!-- "See More" Card - Opens Modal -->
+                        <div onclick="openCategoryModal('${categoryName}')" class="min-w-[200px] flex flex-col items-center justify-center bg-gray-50 rounded-xl border-2 border-dashed border-gray-200 text-gray-400 hover:text-brand hover:border-brand hover:bg-white cursor-pointer transition flex-shrink-0 select-none group/more">
+                            <div class="w-16 h-16 rounded-full bg-white shadow-sm flex items-center justify-center mb-3 group-hover/more:scale-110 transition duration-300">
+                                <i class="fas fa-arrow-right text-xl"></i>
+                            </div>
+                            <span class="font-bold text-lg">Xem tất cả</span>
+                            <span class="text-sm mt-1">${categoryProducts.length} sản phẩm</span>
+                        </div>
+                    </div>
+                </section>
+            `;
+            mainContent.innerHTML += sectionHtml;
+        });
+
+        // --- 3. MODAL "VIEW ALL" LOGIC ---
+        function openCategoryModal(categoryName) {
+            const modal = document.getElementById('category-modal');
+            const title = document.getElementById('modal-category-title');
+            const content = document.getElementById('modal-category-content');
+            title.textContent = categoryName;
+            const categoryProducts = products.filter(p => p.category === categoryName);
+            content.innerHTML = categoryProducts.map(p => `
+                <div class="bg-white rounded-xl shadow-sm hover:shadow-xl transition duration-300 border border-gray-100 overflow-hidden group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="${p.image}" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                        <button onclick="addToCart(${p.id}); event.stopPropagation();" class="absolute bottom-3 right-3 bg-brand text-white w-8 h-8 rounded-full shadow-lg flex items-center justify-center hover:bg-brand-dark transition transform translate-y-10 group-hover:translate-y-0">
+                            <i class="fas fa-plus text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-bold text-gray-800 line-clamp-1 mb-1">${p.name}</h4>
+                        <p class="text-brand font-bold text-sm mb-2">${formatCurrency(p.price)}</p>
+                        <p class="text-xs text-gray-500 line-clamp-2">${p.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+            modal.classList.remove('hidden');
+            setTimeout(() => modal.classList.remove('opacity-0'), 10);
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCategoryModal() {
+            const modal = document.getElementById('category-modal');
+            modal.classList.add('opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+            document.body.style.overflow = 'auto';
+        }
+
+        // --- 4. DRAG SCROLL LOGIC ---
+        const sliders = document.querySelectorAll('.drag-scroll-container');
+        sliders.forEach(slider => {
+            let isDown = false, startX, scrollLeft;
+            slider.addEventListener('mousedown', (e) => {
+                isDown = true;
+                slider.classList.add('active');
+                startX = e.pageX - slider.offsetLeft;
+                scrollLeft = slider.scrollLeft;
+            });
+            slider.addEventListener('mouseleave', () => { isDown = false; slider.classList.remove('active'); });
+            slider.addEventListener('mouseup', () => { isDown = false; slider.classList.remove('active'); });
+            slider.addEventListener('mousemove', (e) => {
+                if (!isDown) return;
+                e.preventDefault();
+                const x = e.pageX - slider.offsetLeft;
+                const walk = (x - startX) * 2;
+                slider.scrollLeft = scrollLeft - walk;
+            });
+        });
+
+        // --- 5. BUTTON SCROLL LOGIC ---
+        function scrollCategory(catName, direction) {
+            const id = 'scroll-' + catName.replace(/\s+/g, '-');
+            const container = document.getElementById(id);
+            container.scrollBy({ left: direction * 350, behavior: 'smooth' });
+        }
+
+        // --- 6. AUTH MODAL & LOGIC (UPDATED) ---
+        function toggleAuthModal() {
+            const overlay = document.getElementById('auth-overlay');
+            const modal = document.getElementById('auth-modal');
+            const isHidden = overlay.classList.contains('hidden');
+
+            if (isHidden) {
+                overlay.classList.remove('hidden');
+                setTimeout(() => {
+                    overlay.classList.remove('opacity-0');
+                    modal.classList.remove('scale-95');
+                    modal.classList.add('scale-100');
+                }, 10);
+            } else {
+                overlay.classList.add('opacity-0');
+                modal.classList.remove('scale-100');
+                modal.classList.add('scale-95');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        function switchAuthTab(tab) {
+            const btnLogin = document.getElementById('tab-login');
+            const btnRegister = document.getElementById('tab-register');
+            const formLogin = document.getElementById('form-login');
+            const formRegister = document.getElementById('form-register');
+
+            if (tab === 'login') {
+                btnLogin.className = "flex-1 py-4 font-bold text-brand border-b-2 border-brand hover:bg-gray-50 transition";
+                btnRegister.className = "flex-1 py-4 font-bold text-gray-400 hover:text-gray-600 hover:bg-gray-50 transition";
+                formLogin.classList.remove('hidden');
+                formRegister.classList.add('hidden');
+            } else {
+                btnLogin.className = "flex-1 py-4 font-bold text-gray-400 hover:text-gray-600 hover:bg-gray-50 transition";
+                btnRegister.className = "flex-1 py-4 font-bold text-brand border-b-2 border-brand hover:bg-gray-50 transition";
+                formLogin.classList.add('hidden');
+                formRegister.classList.remove('hidden');
+            }
+        }
+
+        function handleAuth(e, type) {
+            e.preventDefault();
+            
+            if (type === 'register') {
+                const name = document.getElementById('reg-name').value;
+                const email = document.getElementById('reg-email').value;
+                const password = document.getElementById('reg-password').value;
+
+                // Kiểm tra email trùng
+                if (registeredUsers.find(u => u.email === email)) {
+                    showToast("Email này đã được đăng ký!", 'error');
+                    return;
+                }
+
+                // Lưu user
+                registeredUsers.push({ name, email, password });
+                showToast("Đăng ký thành công! Vui lòng đăng nhập.");
+                
+                // Chuyển sang tab đăng nhập và điền sẵn email
+                switchAuthTab('login');
+                document.getElementById('login-email').value = email;
+                
+            } else if (type === 'login') {
+                const email = document.getElementById('login-email').value;
+                const password = document.getElementById('login-password').value;
+
+                const user = registeredUsers.find(u => u.email === email && u.password === password);
+
+                if (user) {
+                    currentUser = user;
+                    showToast(`Xin chào, ${user.name}!`);
+                    toggleAuthModal();
+                    updateUserIcon(true);
+                } else {
+                    showToast("Email hoặc mật khẩu không đúng!", 'error');
+                }
+            }
+        }
+
+        function updateUserIcon(isLoggedIn) {
+            const btn = document.getElementById('user-btn');
+            if (isLoggedIn && currentUser) {
+                // Hiển thị chữ cái đầu tên
+                btn.innerHTML = `<span class="font-bold text-brand bg-brand/10 w-8 h-8 flex items-center justify-center rounded-full border border-brand/20">${currentUser.name.charAt(0).toUpperCase()}</span>`;
+                btn.title = currentUser.name;
+            } else {
+                btn.innerHTML = `<i class="far fa-user text-xl"></i>`;
+                btn.title = "Tài khoản";
+            }
+        }
+
+
+        // --- 7. CART LOGIC ---
+        let cart = [];
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) existingItem.quantity += 1;
+            else cart.push({ ...product, quantity: 1 });
+            updateCartUI();
+            showToast(`Đã thêm <b>${product.name}</b>`);
+            toggleCart(true); 
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+        }
+
+        function updateQuantity(productId, change) {
+            const item = cart.find(i => i.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) removeFromCart(productId);
+                else updateCartUI();
+            }
+        }
+
+        function updateCartUI() {
+            const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const badge = document.getElementById('cart-count');
+            badge.textContent = totalCount;
+            
+            if (totalCount > 0) {
+                badge.classList.remove('scale-0');
+                badge.classList.add('scale-100');
+            } else {
+                badge.classList.add('scale-0');
+                badge.classList.remove('scale-100');
+            }
+
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartTotalEl = document.getElementById('cart-total');
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="text-center text-gray-400 mt-10">
+                        <i class="fas fa-shopping-cart text-4xl mb-4 opacity-30"></i>
+                        <p>Giỏ hàng đang trống</p>
+                    </div>`;
+                cartTotalEl.textContent = '0₫';
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+            cart.forEach(item => {
+                total += item.price * item.quantity;
+                html += `
+                    <div class="flex gap-4 mb-4 select-none">
+                        <img src="${item.image}" class="w-16 h-16 object-cover rounded" alt="${item.name}">
+                        <div class="flex-1">
+                            <h4 class="font-bold text-sm line-clamp-1">${item.name}</h4>
+                            <p class="text-brand text-xs font-bold mb-1">${formatCurrency(item.price)}</p>
+                            <div class="flex items-center gap-2">
+                                <button onclick="updateQuantity(${item.id}, -1)" class="w-5 h-5 bg-gray-200 rounded text-xs">-</button>
+                                <span class="text-xs font-bold">${item.quantity}</span>
+                                <button onclick="updateQuantity(${item.id}, 1)" class="w-5 h-5 bg-gray-200 rounded text-xs">+</button>
+                            </div>
+                        </div>
+                    </div>`;
+            });
+            cartItemsContainer.innerHTML = html;
+            cartTotalEl.textContent = formatCurrency(total);
+        }
+
+        function toggleCart(forceOpen = null) {
+            const sidebar = document.getElementById('cart-sidebar');
+            const overlay = document.getElementById('cart-overlay');
+            const isOpen = !sidebar.classList.contains('translate-x-full');
+            const shouldOpen = forceOpen !== null ? forceOpen : !isOpen;
+
+            if (shouldOpen) {
+                sidebar.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+                setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+            } else {
+                sidebar.classList.add('translate-x-full');
+                overlay.classList.add('opacity-0');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        let toastTimeout;
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            const iconEl = document.getElementById('toast-icon');
+
+            msgEl.innerHTML = message;
+            
+            // Đổi màu icon dựa trên loại thông báo
+            if (type === 'error') {
+                iconEl.className = 'fas fa-exclamation-circle text-red-400';
+            } else {
+                iconEl.className = 'fas fa-check-circle text-green-400';
+            }
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        function checkout() {
+            if (!currentUser) {
+                showToast("Vui lòng đăng nhập để thanh toán!", 'error');
+                toggleAuthModal();
+                return;
+            }
+            if(cart.length === 0) return;
+            showToast("Thanh toán thành công (Demo)!");
+            cart = [];
+            updateCartUI();
+            toggleCart(false);
+        }
+    </script>
+</body>
+</html>
